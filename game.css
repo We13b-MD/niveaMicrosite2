@@ -1,0 +1,292 @@
+
+/* ======================
+   CONSOLIDATED MODAL STYLES
+   Moved from index.html
+======================= */
+
+.confetti-canvas {
+    z-index: 99999 !important;
+    pointer-events: none;
+}
+
+.victory-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.victory-modal-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.victory-modal {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    border-radius: 20px;
+    padding: 60px 40px; /* Reduced padding for better mobile fit */
+    max-width: 900px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+    color: white;
+    max-height: 90vh; /* Prevent overflow */
+    overflow-y: auto;
+}
+
+.victory-modal-overlay.show .victory-modal {
+    transform: scale(1);
+}
+
+.victory-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.victory-modal h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #fbbf24;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.victory-modal p {
+    font-size: 24px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.victory-stats {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.victory-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.victory-stat:last-child {
+    border-bottom: none;
+}
+
+.victory-stat-label {
+    font-size: 24px;
+    opacity: 0.8;
+}
+
+.victory-stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #fbbf24;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap; /* Ensure buttons wrap on small screens */
+}
+
+.modal-btn {
+    flex: 1;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    min-width: 140px;
+}
+
+.modal-btn-primary {
+    background: #fbbf24;
+    color: #1e3a8a;
+}
+
+.modal-btn-primary:hover {
+    background: #f59e0b;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(251, 191, 36, 0.4);
+}
+
+.modal-btn-secondary {
+    background: white;
+    color: #1e3a8a;
+}
+
+.modal-btn-secondary:hover {
+    background: #e5e7eb;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+}
+
+/* LEADERBOARD TABLE STYLES */
+#leaderboardModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+}
+
+/* Leaderboard Modal Specifics which might differ from generic modal */
+#leaderboardModal.show {
+    display: flex; /* Override the display:none */
+}
+
+#leaderboardBody tr {
+    border-bottom: 1px solid #eee;
+}
+
+#leaderboardBody td {
+    padding: 12px 8px;
+    text-align: center;
+}
+
+#leaderboardBody td:nth-child(1) {
+    font-size: 24px;
+    font-weight: bold;
+    min-width: 60px;
+}
+
+#leaderboardBody td:nth-child(2) {
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+    max-width: 150px;
+    word-break: break-word;
+}
+
+#leaderboardBody td:nth-child(3) {
+    font-size: 18px;
+    color: #174C8A;
+    font-weight: bold;
+    min-width: 100px;
+}
+
+#leaderboardBody td:nth-child(4) {
+    font-size: 18px;
+    min-width: 80px;
+}
+
+#leaderboardBody td:nth-child(5) {
+    font-size: 16px;
+    color: #666;
+    min-width: 120px;
+}
+
+/* ======================
+   RESPONSIVE OVERRIDES
+======================= */
+
+@media (max-width: 768px) {
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+    .victory-modal h2 {
+        font-size: 24px; /* Smaller font on mobile */
+    }
+
+    .victory-modal {
+        padding: 30px 20px;
+    }
+
+    .victory-stat-label {
+        font-size: 18px;
+    }
+
+    .victory-stat-value {
+        font-size: 20px;
+    }
+
+    /* Leaderboard Responsive Table */
+    #leaderboardModal .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 15px;
+    }
+    
+    #leaderboardModal table,
+    #leaderboardModal thead,
+    #leaderboardModal tbody,
+    #leaderboardModal th,
+    #leaderboardModal td,
+    #leaderboardModal tr {
+        display: block;
+    }
+    
+    #leaderboardModal thead tr {
+        display: none;
+    }
+    
+    #leaderboardModal tr {
+        display: grid;
+        grid-template-columns: 40% 60%;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        background: #f9f9f9;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    
+    #leaderboardModal td {
+        border: none;
+        padding: 0;
+        display: contents; /* td children act as grid items */
+        text-align: left;
+    }
+    
+    #leaderboardModal td::before {
+        grid-column: 1;
+        font-weight: bold;
+        color: #174C8A;
+        text-align: left;
+        padding-right: 10px;
+    }
+    
+    #leaderboardModal td:nth-child(1)::before { content: "Rank:"; }
+    #leaderboardModal td:nth-child(2)::before { content: "Name:"; }
+    #leaderboardModal td:nth-child(3)::before { content: "Time:"; }
+    #leaderboardModal td:nth-child(4)::before { content: "Moves:"; }
+    #leaderboardModal td:nth-child(5)::before { content: "Date:"; }
+    
+    #leaderboardModal td > * {
+        grid-column: 2;
+        text-align: left;
+        word-break: break-word;
+    }
+}

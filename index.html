@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivea Flip Card Game</title>
+    <link href="frontpage.css" rel="stylesheet">
+
+
+
+    <style>
+        .victory-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .victory-modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .victory-modal {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 20px;
+            padding: 80px;
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            color: white;
+            height: 1000px;
+        }
+
+        .victory-modal-overlay.show .victory-modal {
+            transform: scale(1);
+        }
+
+        .victory-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .victory-modal h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #fbbf24;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .victory-modal p {
+            font-size: 24px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .victory-stats {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .victory-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .victory-stat:last-child {
+            border-bottom: none;
+        }
+
+        .victory-stat-label {
+            font-size: 24px;
+            opacity: 0.8;
+        }
+
+        .victory-stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 20px 40px;
+            /* Bigger padding */
+            font-size: 20px;
+            /* Bigger text */
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-btn-primary {
+            background: #fbbf24;
+            color: #1e3a8a;
+        }
+
+        .modal-btn-primary:hover {
+            background: #f59e0b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(251, 191, 36, 0.4);
+        }
+
+        .modal-btn-secondary {
+            background: white;
+            color: #1e3a8a;
+        }
+
+        .modal-btn-secondary:hover {
+            background: #e5e7eb;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            .modal-buttons {
+                flex-direction: column;
+            }
+
+            .victory-modal h2 {
+                font-size: 15px;
+            }
+
+
+            .victory-stat-label {
+                font-size: 18px;
+                opacity: 0.8;
+            }
+
+            .victory-stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                color: #fbbf24;
+            }
+
+        }
+
+        /* leather board*/
+
+        /* Add this to your CSS file */
+        #leaderboardModal {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+        }
+
+        #leaderboardModal .modal-content {
+            position: relative;
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            width: 95%;
+            max-width: 1100px;
+            /* Increased from 800px */
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        #leaderboardBody tr {
+            border-bottom: 1px solid #eee;
+        }
+
+        #leaderboardBody td {
+            padding: 20px 15px;
+            /* Increased padding */
+            text-align: center;
+        }
+
+        #leaderboardBody td:nth-child(1) {
+            font-size: 32px;
+            /* Increased from 24px */
+            font-weight: bold;
+            min-width: 80px;
+        }
+
+        #leaderboardBody td:nth-child(2) {
+            font-size: 24px;
+            /* Increased from 18px */
+            font-weight: 600;
+            text-align: left;
+            max-width: 250px;
+            word-break: break-word;
+        }
+
+        #leaderboardBody td:nth-child(3) {
+            font-size: 24px;
+            /* Increased from 18px */
+            color: #174C8A;
+            font-weight: bold;
+            min-width: 120px;
+        }
+
+        #leaderboardBody td:nth-child(4) {
+            font-size: 24px;
+            /* Increased from 18px */
+            min-width: 100px;
+        }
+
+        #leaderboardBody td:nth-child(5) {
+            font-size: 20px;
+            /* Increased from 16px */
+            color: #666;
+            min-width: 140px;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+
+
+
+            #leaderboardModal .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 15px;
+            }
+
+            #leaderboardBody td {
+                padding: 10px 6px;
+            }
+
+
+
+            #leaderboardBody td:nth-child(1) {
+                font-size: 20px;
+                min-width: 50px;
+            }
+
+            #leaderboardBody td:nth-child(2) {
+                font-size: 16px;
+                max-width: 120px;
+            }
+
+            #leaderboardBody td:nth-child(3) {
+                font-size: 16px;
+                min-width: 80px;
+            }
+
+            #leaderboardBody td:nth-child(4) {
+                font-size: 16px;
+                min-width: 60px;
+            }
+
+            #leaderboardBody td:nth-child(5) {
+                font-size: 14px;
+                min-width: 100px;
+            }
+
+
+            #leaderboardModal table,
+            #leaderboardModal thead,
+            #leaderboardModal tbody,
+            #leaderboardModal th,
+            #leaderboardModal td,
+            #leaderboardModal tr {
+                display: block;
+            }
+
+            #leaderboardModal thead tr {
+                display: none;
+            }
+
+            #leaderboardModal tr {
+                display: grid;
+                grid-template-columns: 40% 60%;
+                /* 40% for label, 60% for value */
+                gap: 10px;
+                align-items: center;
+                margin-bottom: 15px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 15px;
+                background: #f9f9f9;
+            }
+
+
+
+            #leaderboardModal td {
+                border: none;
+                padding: 0;
+                display: contents;
+                /* Makes td children act as grid items */
+            }
+
+            #leaderboardModal td::before {
+                grid-column: 1;
+                font-weight: bold;
+                color: #174C8A;
+                text-align: left;
+                padding-right: 10px;
+            }
+
+            #leaderboardModal td:nth-of-type(1)::before {
+                content: "Rank:";
+            }
+
+            #leaderboardModal td:nth-of-type(2)::before {
+                content: "Name:";
+            }
+
+            #leaderboardModal td:nth-of-type(3)::before {
+                content: "Time:";
+            }
+
+            #leaderboardModal td:nth-of-type(4)::before {
+                content: "Moves:";
+            }
+
+            #leaderboardModal td:nth-of-type(5)::before {
+                content: "Date:";
+            }
+
+            /* The actual value goes in the second column */
+            #leaderboardModal td>* {
+                grid-column: 2;
+                text-align: left;
+                word-break: break-word;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #leaderboardModal .modal-content {
+                width: 98%;
+                margin: 15% auto;
+                padding: 10px;
+                overflow-x: auto;
+            }
+
+            #leaderboardBody td {
+                padding: 8px 4px;
+                font-size: 14px !important;
+            }
+
+            #leaderboardBody td:nth-child(1) {
+                font-size: 18px;
+                min-width: 40px;
+            }
+
+            #leaderboardBody td:nth-child(2) {
+                font-size: 14px;
+                max-width: 100px;
+            }
+
+            #leaderboardBody td:nth-child(3) {
+                font-size: 14px;
+                min-width: 70px;
+            }
+
+            #leaderboardBody td:nth-child(4) {
+                font-size: 14px;
+                min-width: 50px;
+            }
+
+            .leaderboard-title {
+                font-size: 20px;
+            }
+
+            #leaderboardBody td:nth-child(5) {
+                font-size: 12px;
+                min-width: 90px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Intro Page -->
+    <div id="intro-page" class="intro-overlay">
+        <div class="intro-container">
+            <img src="assets/nivealogo.png" alt="Nivea Logo" />
+            <h1>FLIP THE CARDS</h1>
+            <p>Match all the identical cards as you can</p>
+            <button id="play-button"><span>PLAY NOW</span></button>
+            <!-- LEADERBOARD BUTTON ON INTRO PAGE -->
+            <button id="leaderboard-btn" onclick="showLeaderboardModal()"
+                style="margin-top: 20px; padding: 15px 40px; background: #FFD700; color: #000; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer;">
+                🏆 VIEW LEADERBOARD
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Page -->
+    <div id="game-page" class="game-container" style="display: none;">
+        <!-- Header Section -->
+        <header class="game-header">
+            <div class="input-container">
+                <input type="text" id="playerNameInput" placeholder="Player Name" class="player-input"
+                    aria-label="Enter your player name">
+                <div class="input-logo">
+                    <img src="assets/nivealogo.png" alt="Nivea Logo">
+                </div>
+            </div>
+
+            <div class="game-title-section">
+                <h1 class="game-title">FLIP THE CARDS</h1>
+                <p class="game-instruction">Match all identical cards as fast as you can</p>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Game Stats -->
+            <div class="game-stats">
+                <div class="stat-box">
+                    <span class="stat-label">Time</span>
+                    <span class="stat-value" id="timer">00:00</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Moves</span>
+                    <span class="stat-value" id="moves">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Matches</span>
+                    <span class="stat-value" id="matches">0/8</span>
+                </div>
+            </div>
+
+            <!-- Game Grid -->
+            <div class="game-grid" id="game-grid">
+            </div>
+
+            <!-- Game Controls -->
+            <div class="game-controls">
+                <button id="restart-btn" class="control-btn">Restart Game</button>
+                <button id="hint-btn" class="control-btn">Get Hint</button>
+                <button id="home-btn" class="control-btn">Back to Home</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Victory Modal -->
+    <div id="victoryModalOverlay" class="victory-modal-overlay">
+        <div class="victory-modal">
+            <div class="victory-icon">🎉</div>
+            <h2>Congratulations!</h2>
+            <p>You've matched all the cards!</p>
+
+            <div class="victory-stats">
+                <div class="victory-stat">
+                    <span class="victory-stat-label">Time</span>
+                    <span class="victory-stat-value" id="modalFinalTime">00:00</span>
+                </div>
+                <div class="victory-stat">
+                    <span class="victory-stat-label">Total Moves</span>
+                    <span class="victory-stat-value" id="modalMoves">0</span>
+                </div>
+                <div class="victory-stat">
+                    <span class="victory-stat-label">Pairs Matched</span>
+                    <span class="victory-stat-value" id="modalPairs">0/8</span>
+                </div>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-primary" onclick="handleViewLeaderboard()">
+                    🏆 View Leaderboard
+                </button>
+                <button class="modal-btn modal-btn-primary" onclick="handlePlayAgain()">
+                    Play Again
+                </button>
+                <button class="modal-btn modal-btn-secondary" onclick="window.open('https://www.nivea.com', '_blank')">
+                    Visit Nivea
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEADERBOARD MODAL -->
+    <div id="leaderboardModal" class="victory-modal-overlay" style="display: none;">
+        <div class="leaderboard-modal-content">
+            <div class="leaderboard-header">
+                <h1 class="leaderboard-title">🏆 HALL OF FAME 🏆</h1>
+                <p class="leaderboard-subtitle">Top 10 Best Players</p>
+            </div>
+
+            <div class="leaderboard-table-container">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>PLAYER NAME</th>
+                            <th>TIME</th>
+                            <th>MOVES</th>
+                            <th>DATE</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="leaderboard-buttons">
+                <button class="modal-btn modal-btn-primary" onclick="hideLeaderboardModal(); handlePlayAgain();">
+                    Play Again
+                </button>
+                <button class="modal-btn modal-btn-secondary" onclick="hideLeaderboardModal()">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio elements -->
+    <audio id="correctSound" src="assets/game-bonus-02-294436 (1).mp3"></audio>
+    <audio id="wrongSound" src="assets/error-011-352286 (1).mp3"></audio>
+    <audio id="winnerSound" src="assets/winner-game-sound-404167.mp3"></audio>
+    <audio id="backgroundSound" src="assets/dance-magic-390807.mp3"></audio>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
